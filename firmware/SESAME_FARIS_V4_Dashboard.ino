@@ -142,8 +142,8 @@ async function savePins(){let p=joints.map((_,i)=>+document.getElementById('pin'
 function addExpansion(){let type=document.getElementById('expType').value,pin=document.getElementById('expPin').value,note=document.getElementById('expNote').value;expansions.push({type,pin,note});let box=document.getElementById('expList');let p=document.createElement('p');p.className='muted';p.textContent=type+' · GPIO '+pin+' · '+note;box.append(p)}
 let ex=document.getElementById('expPin');[4,13,14,16,17,18,19,21,22,23,25,26,27,32,33].forEach(p=>{let o=document.createElement('option');o.value=p;o.textContent='GPIO '+p;ex.append(o)});
 
-function snapAngle(v){return [0,90,180].reduce((best,x)=>Math.abs(x-v)<Math.abs(best-v)?x:best,0)}
-function sliderAngle(v){setAngle(snapAngle(+v))}
+function sliderAngle(v){setAngle(+v)}
+function setAngle(a){angles[selected]=Math.max(0,Math.min(180,Math.round(+a)));refreshAngle()}
 function calibratePoint(p){let k=p===0?'zero':p===90?'mid':'full';calibration[selected][k]=angles[selected];document.getElementById('calStatus').textContent=channels[selected]+' reference '+p+'° recorded at displayed angle '+angles[selected]+'° (simulation only).'}
 function resetCalibration(){calibration[selected]={zero:null,mid:null,full:null};document.getElementById('calStatus').textContent='Calibration cleared for '+channels[selected]+'.'}
 function downloadJSON(data,name){let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

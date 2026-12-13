@@ -2,71 +2,53 @@
 
 A personal Sesame robot firmware and dashboard project.
 
-> **Current milestone: V3 dashboard-only prototype.** Servo outputs are deliberately disabled so the dashboard can be tested on an ESP32 Dev Module before attaching robot servos.
+## Latest dashboard prototype: V4
 
-## Current firmware
+- [V4 dashboard firmware](firmware/SESAME_FARIS_V4_Dashboard.ino)
+- [Previous V3 dashboard firmware](firmware/SESAME_FARIS_V3_Dashboard.ino)
 
-- [V3 dashboard firmware](firmware/SESAME_FARIS_V3_Dashboard.ino)
+### V4 changes
 
-### V3 dashboard features
+- Continuous integer-degree servo sliders from 0° to 180°; no snapping.
+- Robot Studio preloaded movement library based on Sesame Studio's built-in sequences: Rest, Stand, Wave, Dance, Swim, Point, Bow, Shake and Crab.
+- Load a preloaded sequence into Movement Studio and edit it.
+- Eight independent servo sliders inside Movement Studio.
+- Per-frame delay, face-expression selection and accent/LED-preview color.
+- Movement frame timeline with frame editing, preview, import and export.
+- Matcha-green visual theme.
+- Servo calibration reference buttons remain simulation-only until physical servo firmware is integrated.
 
-- ESP32 Wi-Fi access point: `SESAME-FARIS`
-- Default test password: `12345678`
-- Dashboard: `http://192.168.4.1`
-- Sesame reference diagram embedded in flash and served separately
-- Eight logical channels: S0–S7, labelled R1, R2, L1, L2, R4, R3, L3, L4
-- Simulated independent joint selection and 0° / 90° / 180° positions
-- Movement frame editor, timing, preview, reorder, load, delete, import and export
-- GPIO planning and expansion list
-- Separate 128×64 monochrome face pixel editor
-- Dark/light theme preference
-- ESP32 heartbeat endpoint for online/offline status
+### Movement file types
 
-## Safety and limitations
+- Movement Studio import: .json files exported by this dashboard.
+- Movement Studio export: .json.
 
-- **Keep physical servos disconnected during this stage.** This firmware does not generate servo PWM.
-- GPIO numbers shown in the UI are planning defaults, not a verified pinout for the user's board or robot harness.
-- Calibration buttons record simulated reference points only; they do not calibrate physical servos.
-- Face media selection currently previews files in the browser. Arbitrary MP4/GIF/MP3 conversion, persistent ESP32 media storage and OLED playback are not implemented.
-- The pixel editor exports JSON frames; it is not yet the Milo firmware's native animation-storage pipeline.
-- OTA, persistent media library, OLED playback, addressable LED output, speaker/microphone drivers and real servo motion remain future work.
-- This sketch has not yet been verified by a complete Arduino compile or hardware test.
+### Face Studio file types
 
-## Staged development plan
+- Browser preview: .png, .jpg, .jpeg, .gif, .mp4, .webm, .mp3.
+- Face pixel-frame import/export: .json files from the Face Studio editor.
+- Arbitrary video/audio files are not yet converted into OLED animation frames or saved permanently on the ESP32.
 
-1. Dashboard-only validation on an ESP32 Dev Module, with no servos attached.
-2. Integrate the validated dashboard into the complete robot firmware and test without physical servos.
-3. Adapt to the exact ESP32-WROOM-32U / ESP32-D0WDQ6 board variant and verified wiring before enabling outputs.
+## Dashboard test connection
 
-## Servo channel labels
+- Wi-Fi AP: SESAME-FARIS
+- Test password: 12345678
+- Dashboard: http://192.168.4.1
+- Board for dashboard-only testing: ESP32 Dev Module
+- Keep physical servos disconnected. This firmware is still a dashboard simulation and does not generate servo PWM.
 
-| Channel | Joint |
-|---|---|
-| S0 | R1 |
-| S1 | R2 |
-| S2 | L1 |
-| S3 | L2 |
-| S4 | R4 |
-| S5 | R3 |
-| S6 | L3 |
-| S7 | L4 |
+## Important limitations
 
-## Planned work
+- GPIO values in the dashboard are planning values, not a verified pinout for the final ESP32-WROOM-32U / ESP32-D0WDQ6 hardware.
+- Calibration buttons store demo reference values only; they do not calibrate a connected servo yet.
+- The face preview and pixel editor are not yet connected to OLED hardware playback.
+- Permanent media storage across firmware updates, OTA, addressable LED output, speaker/microphone drivers and real servo motion are not yet implemented.
+- This V4 sketch has not been confirmed by a complete Arduino compile or a hardware test.
 
-- Non-blocking paired servo target scheduler (target defaults: pair size 2, 20 ms interval)
-- Real per-joint calibration, safe limits and startup behaviour
-- Separate Face Studio based on the Milo_faris project, converting media into 128×64 OLED frames
-- Persistent media storage that survives firmware updates
-- OTA updates with validation and recovery
-- Addressable RGB LED configuration and effects
-- Speaker, microphone and sensor expansion support
-- Verified free-GPIO report for the exact board
-- Robot-specific visuals and complete project documentation
+## Source references
 
-## Related projects
-
-- Original Sesame robot: https://github.com/dorianborian/sesame-robot
+- Original Sesame robot firmware: https://github.com/dorianborian/sesame-robot
 - Sesame Studio: https://github.com/dorianborian/sesame-studio
-- Milo face / desk-pet project: https://github.com/warmachine999/Milo_faris
+- Milo project reference: https://github.com/warmachine999/Milo_faris
 
-These are references, not source files copied into this repository.
+Preloaded movement sequences are adapted from the public Sesame Studio built-in sequence definitions. The reference project remains separate from this repository.

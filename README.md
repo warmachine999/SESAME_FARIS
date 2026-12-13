@@ -52,3 +52,21 @@ A personal Sesame robot firmware and dashboard project.
 - Milo project reference: https://github.com/warmachine999/Milo_faris
 
 Preloaded movement sequences are adapted from the public Sesame Studio built-in sequence definitions. The reference project remains separate from this repository.
+
+## Latest dashboard prototype: V5
+
+- [V5 dashboard firmware](firmware/SESAME_FARIS_V5_Dashboard.ino)
+- V5 adds 16 selectable channels: S0–S7 map to the eight original Sesame joints; S8–S15 are auxiliary expansion channels.
+- The selected channel and live simulated angle are displayed above the joint diagram.
+- The diagram is constrained to a responsive frame using contain-fit sizing so the reference is not distorted or clipped.
+- Servo sliders remain continuous from 0° to 180° with no snapping.
+- Movement Studio controls all 16 channels independently; preloaded Sesame movement sequences fill the original eight joint values and leave auxiliary channels at 90°.
+- GPIO planning supports 16 channels; the first eight suggested GPIOs remain GPIO 13, 14, 16, 17, 18, 19, 25 and 26, with S8–S15 unassigned by default.
+
+### V5 safety and hardware status
+
+- Dashboard remains simulation-only. No servo PWM is generated.
+- S8–S15 are logical expansion channels, not confirmation that the original Sesame mechanics contain 16 servos.
+- GPIO suggestions are not verified for the user's final ESP32 module or attached peripherals.
+- Image sizing is responsive; the source image is embedded in the sketch and served by the ESP32 image endpoint.
+- This sketch still requires a full Arduino compile and dashboard test before hardware integration.

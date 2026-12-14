@@ -70,3 +70,22 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - GPIO suggestions are not verified for the user's final ESP32 module or attached peripherals.
 - Image sizing is responsive; the source image is embedded in the sketch and served by the ESP32 image endpoint.
 - This sketch still requires a full Arduino compile and dashboard test before hardware integration.
+
+
+## Latest dashboard prototype: V6
+
+- [V6 dashboard firmware](firmware/SESAME_FARIS_V6_Dashboard.ino)
+- Corrected the project to exactly eight physical servo channels: S0–S7. No S8–S15 expansion servos.
+- Removed the extra channel-picker row; servo selection is through the eight map hotspots.
+- Added exact numeric angle entry alongside the continuous 0–180° slider.
+- Added responsive layout and light-theme contrast overrides.
+- Added a Scratch-inspired Movement Studio block workspace with single-motor, two-motor, wait, speed and repeat blocks; editable Sit & Wave starter; preview and JSON import/export.
+- Added home Wi-Fi scan/connect UI and ESP32 AP+STA mode. The fallback AP remains available; mDNS hostname is `sesame-faris.local`.
+
+### V6 verification notes
+
+- This is still dashboard/preview firmware. It does not generate servo PWM.
+- The existing embedded joint-map image has not yet been replaced with a newly cropped asset from the latest screenshot. The CSS frames the image, but the final clean crop and exact hotspot alignment still need visual verification.
+- Face Studio still needs the requested larger media preview, full animation-to-OLED conversion, and shape tools. The current editor remains a basic pixel-frame preview.
+- Home Wi-Fi connection and `sesame-faris.local` need a real ESP32 test; mDNS support can vary by client network.
+- No full Arduino compile or hardware test has been completed.

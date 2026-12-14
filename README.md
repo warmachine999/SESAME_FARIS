@@ -152,3 +152,22 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Face Studio drawing uses continuous pointer strokes, window-level release handling, coordinate scaling, pointer-capture fallback, and explicit Draw/Erase controls.
 - Drawing remains a 128×64 monochrome canvas; visual enlargement does not change the stored OLED pixel resolution.
 - Simulation only; physical servo outputs remain disabled. Compile and browser testing are still required.
+
+
+## Hardware target clarification (December 2026)
+
+The project targets the **classic ESP32 family**. The silicon marking **ESP32-D0WDQ6** identifies the ESP32 chip; it is not a separate Arduino board selection. An **ESP32-WROOM-32U** is a module variant in the same classic ESP32 family, typically using an external antenna connector. If the user's module is a classic ESP32-WROOM-32U, select **ESP32 Dev Module** in Arduino IDE unless the exact carrier board has its own board definition.
+
+Do not rename the chip marking to "ESP32U" in source code. Keep the silicon/module identity in hardware notes and use the generic classic ESP32 Arduino target.
+
+### Current firmware status
+
+- firmware/SESAME_FARIS_V16_D0WDQ6_OriginalAnimations.ino is the **web-dashboard test sketch**. It hosts the browser UI and animation editor/previews.
+- It is **not yet the physical robot firmware**: it does not generate servo PWM, drive an addressable LED strip, or play OLED frames.
+- The D0WDQ6 and WROOM-32U labels do not by themselves determine GPIO wiring. Confirm the exact dev board/module breakout and its connected peripherals before assigning servo, LED, speaker, microphone, or sensor pins.
+- The OLED I2C pins and address must be configurable in the eventual hardware firmware. Common SSD1306 addresses are 0x3C and 0x3D, but the actual display must be checked. SDA and SCL are GPIO selections, not a universal fixed pair.
+- Do not connect servos directly to the ESP32 3.3 V rail. Use a suitable separate servo supply and a shared ground. Keep motor power disconnected during first firmware bring-up.
+
+### Arduino IDE target
+
+For a typical classic ESP32 dev board/module, install Espressif's **esp32** board package and select **ESP32 Dev Module**. This is a generic target choice, not proof that every GPIO mapping or peripheral configuration is correct for the user's particular board.

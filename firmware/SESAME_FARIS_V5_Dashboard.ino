@@ -1,6 +1,6 @@
 #include <WiFi.h>
 #include <WebServer.h>
-#include <Preferences.h>
+#include <Preferences.h>\n#include <ESPmDNS.h>
 
 // SESAME_FARIS — V2 dashboard prototype
 // Dashboard prototype: diagram, snapped-angle simulation, movement frames and face pixel editor.
@@ -104,7 +104,7 @@ input,select{background:#10160f;border:1px solid var(--line);border-radius:9px;p
 </section>
 <section id="settings" class="page">
 <div class="heading"><h2>Settings</h2><p>Connection and dashboard preferences.</p></div>
-<div class="panel"><h3>Wi-Fi access point</h3><div class="field"><label>Network name</label><input value="SESAME-FARIS" readonly></div><div class="field"><label>Current password</label><input value="12345678" readonly></div><div class="muted">Default password for this test: 12345678.</div></div>
+<div class="panel"><h3>Home Wi-Fi</h3><p class="muted">Connect Sesame to your home network. The fallback SESAME-FARIS access point stays available.</p><button class="btn primary" onclick="scanWifi()">Search Wi-Fi</button><div class="field"><label>Available networks</label><select id="wifiList"><option value="">Search for networks first</option></select></div><div class="field"><label>Wi-Fi password</label><input id="wifiPassword" type="password" placeholder="Enter network password"></div><button class="btn primary" onclick="connectWifi()">Connect</button><p id="wifiStatus" class="muted">Local address: http://sesame-faris.local</p></div><div class="panel"><h3>Fallback access point</h3><div class="field"><label>Network name</label><input value="SESAME-FARIS" readonly></div><div class="field"><label>Password</label><input value="12345678" readonly></div><div class="muted">Use this network if home Wi-Fi is unavailable.</div></div>
 <div class="panel"><h3>Appearance</h3><div class="actions"><button class="btn" onclick="setTheme('dark')">Dark theme</button><button class="btn" onclick="setTheme('light')">Light theme</button></div></div>
 <div class="panel"><h3>ESP32 status</h3><p class="muted">The status indicator checks the ESP32 repeatedly. If the board disconnects, it will switch to OFFLINE.</p><p id="lastCheck" class="muted">Waiting for connection check…</p></div>
 </section>
@@ -131,7 +131,7 @@ async function runBlocks(){if(!blocks.length)return;blockRunning=true;let speed=
 function exportBlocks(){downloadJSON({format:'sesame-blocks-v1',blocks},'sesame-blocks.json')}
 function importBlocks(file){if(!file)return;let fr=new FileReader();fr.onload=()=>{try{let d=JSON.parse(fr.result);if(!Array.isArray(d.blocks))throw 0;blocks=d.blocks;renderBlocks()}catch(e){alert('Invalid program file.')}};fr.readAsText(file)}
 
-function sliderAngle(v){setAngle(+v)}
+async function scanWifi(){let box=document.getElementById('wifiList'),status=document.getElementById('wifiStatus');status.textContent='Searching…';try{let r=await fetch('/api/wifi-scan'),a=await r.json();box.innerHTML='';a.forEach(n=>{let o=document.createElement('option');o.value=n.ssid;o.textContent=n.ssid+' ('+n.rssi+' dBm)';box.append(o)});status.textContent=a.length?'Choose your network.':'No networks found.'}catch(e){status.textContent='Wi-Fi scan failed.'}}async function connectWifi(){let ssid=document.getElementById('wifiList').value,password=document.getElementById('wifiPassword').value,status=document.getElementById('wifiStatus');if(!ssid){status.textContent='Search and select a Wi-Fi network first.';return}status.textContent='Connecting…';let body=new URLSearchParams({ssid,password});try{let r=await fetch('/api/wifi-connect',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});status.textContent=await r.text()}catch(e){status.textContent='Connection request failed. Fallback access point remains available.'}}\nfunction sliderAngle(v){setAngle(+v)}
 function setAngle(a){angles[selected]=Math.max(0,Math.min(180,Math.round(+a)));refreshAngle()}
 function calibratePoint(p){let k=p===0?'zero':p===90?'mid':'full';calibration[selected][k]=angles[selected];document.getElementById('calStatus').textContent='Calibration reference '+p+'° saved for '+channels[selected]+'. Physical calibration activates when servo control is integrated.'}
 function resetCalibration(){calibration[selected]={zero:null,mid:null,full:null};document.getElementById('calStatus').textContent='Calibration cleared for '+channels[selected]+'.'}
@@ -217,7 +217,7 @@ void handlePins() {
   server.send(200, "text/plain", "GPIO plan saved. Pins remain inactive in this test.");
 }
 
-void handleNotFound() {
+void handleWifiScan(){int n=WiFi.scanNetworks();String out="[";for(int i=0;i<n;i++){if(i)out+=",";String name=WiFi.SSID(i);name.replace("\\","");name.replace("\"","");out+="{\"ssid\":\""+name+"\",\"rssi\":"+String(WiFi.RSSI(i))+"}";}out+="]";server.send(200,"application/json",out);}\nvoid handleWifiConnect(){String ssid=server.arg("ssid"),pass=server.arg("password");if(!ssid.length()){server.send(400,"text/plain","Choose a Wi-Fi network.");return;}prefs.putString("wifi_ssid",ssid);prefs.putString("wifi_pass",pass);WiFi.begin(ssid.c_str(),pass.c_str());unsigned long t=millis();while(WiFi.status()!=WL_CONNECTED&&millis()-t<15000)delay(250);if(WiFi.status()==WL_CONNECTED){MDNS.end();MDNS.begin("sesame-faris");server.send(200,"text/plain","Connected. Open http://sesame-faris.local");}else server.send(408,"text/plain","Could not connect. Check password or signal. Fallback access point remains available.");}\nvoid handleNotFound() {
   server.send(404, "text/plain", "Not found");
 }
 
@@ -227,9 +227,9 @@ void setup() {
   prefs.begin("sesame-faris", false);
 
   String password = getPassword();
-  WiFi.mode(WIFI_AP);
+  WiFi.mode(WIFI_AP_STA);
   WiFi.setSleep(false);
-  bool ok = WiFi.softAP(AP_NAME, password.c_str());
+  bool ok = WiFi.softAP(AP_NAME, password.c_str());\n  String saved = prefs.getString("wifi_ssid", "");\n  if(saved.length()) WiFi.begin(saved.c_str(), prefs.getString("wifi_pass", "").c_str());\n  MDNS.begin("sesame-faris");
 
   Serial.println();
   Serial.println("===== SESAME FARIS =====");
@@ -243,7 +243,7 @@ void setup() {
   server.on("/robot-image", HTTP_GET, handleRobotImage);
   server.on("/api/heartbeat", HTTP_GET, handleHeartbeat);
   server.on("/api/animation", HTTP_POST, handleAnimation);
-  server.on("/api/pins", HTTP_POST, handlePins);
+  server.on("/api/pins", HTTP_POST, handlePins);\n  server.on("/api/wifi-scan", HTTP_GET, handleWifiScan);\n  server.on("/api/wifi-connect", HTTP_POST, handleWifiConnect);
   server.onNotFound(handleNotFound);
   server.begin();
 }

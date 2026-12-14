@@ -171,3 +171,10 @@ Do not rename the chip marking to "ESP32U" in source code. Keep the silicon/modu
 ### Arduino IDE target
 
 For a typical classic ESP32 dev board/module, install Espressif's **esp32** board package and select **ESP32 Dev Module**. This is a generic target choice, not proof that every GPIO mapping or peripheral configuration is correct for the user's particular board.
+
+
+## Dashboard testing archive
+
+The dashboard-only development history (recovered versions V5–V16) is preserved in [`dashboard-testing/`](dashboard-testing/README.md). These sketches are for website/dashboard testing and are not certified physical-robot firmware.
+
+**Current hardware target is pending confirmation.** ESP32-D0WDQ6 is a chip marking; ESP32-WROOM-32U is a classic ESP32 module variant; `ESP32 Dev Module` is a common Arduino IDE target for generic classic ESP32 boards. The phrase “ESP32D” is not precise enough to determine the board pinout. Confirm the exact development board before wiring servos.

@@ -109,3 +109,17 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Face media files are previewed in the browser only. MP4/GIF/MP3-to-OLED conversion, ESP32 file upload/storage and a media-playback block are not implemented yet.
 - Home Wi-Fi, mDNS, drawing on touch devices and the new motor-group preview need real-device testing.
 - No full Arduino compile or hardware test has been completed.
+
+
+## Dashboard V8
+
+- [V8 dashboard firmware](firmware/SESAME_FARIS_V8_Dashboard.ino)
+- GPIO expansion dropdown now lists selectable GPIOs and marks each as free or already assigned to a servo/expansion.
+- Servo GPIO changes immediately refresh the availability labels.
+- Addressable RGB expansion creates a configuration card with LED count, per-LED color pickers, static/rainbow/breathing/chase preview, brightness and speed.
+- Expansion cards persist in the browser's local storage.
+- Face Studio drawing now uses a thicker visible brush, pointer capture, and continuous strokes for mouse and touch input.
+- The RGB card is a dashboard planner/visual preview only. V8 does not drive a physical LED strip.
+- Addressable LED count cannot be read from a WS2812-style strip automatically; the user must enter the number of LEDs.
+- The clean 480 × 420 resized reference image supplied in the conversation has not yet been embedded into the firmware. V8 currently retains the previous embedded image.
+- No full Arduino compile or physical hardware test has been completed.

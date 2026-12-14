@@ -89,3 +89,23 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Face Studio still needs the requested larger media preview, full animation-to-OLED conversion, and shape tools. The current editor remains a basic pixel-frame preview.
 - Home Wi-Fi connection and `sesame-faris.local` need a real ESP32 test; mDNS support can vary by client network.
 - No full Arduino compile or hardware test has been completed.
+
+
+## Latest dashboard prototype: V7
+
+- [V7 dashboard firmware](firmware/SESAME_FARIS_V7_Dashboard.ino)
+- Home Wi-Fi password visibility toggle.
+- Clarified that the ESP32 emergency access point is a separate Wi-Fi network, not the home router.
+- Home-network local address shown as `http://sesame-faris.local`; it requires the phone/laptop to be on the same home network and mDNS support.
+- Servo GPIO planner now identifies duplicate GPIO assignments and names the other servo using that pin.
+- Expansion planner explains that a planned GPIO connection is a wiring note, not an activated device.
+- Face editor adds freehand, rectangle and circle drawing controls, larger pixelated canvas and responsive media preview.
+- Movement Studio adds a motor-group block. Add as many motor entries as needed, with individual target angles, speed and delay settings.
+- Still simulation-only: no physical servo PWM or OLED media playback is enabled.
+
+### V7 items still requiring work or verification
+
+- The newly supplied clean joint-map image still needs to be embedded in place of the previous image. The current V7 file still uses the previous embedded image; do not treat the image replacement as complete.
+- Face media files are previewed in the browser only. MP4/GIF/MP3-to-OLED conversion, ESP32 file upload/storage and a media-playback block are not implemented yet.
+- Home Wi-Fi, mDNS, drawing on touch devices and the new motor-group preview need real-device testing.
+- No full Arduino compile or hardware test has been completed.

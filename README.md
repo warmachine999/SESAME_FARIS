@@ -123,3 +123,12 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Addressable LED count cannot be read from a WS2812-style strip automatically; the user must enter the number of LEDs.
 - The clean 480 × 420 resized reference image supplied in the conversation has not yet been embedded into the firmware. V8 currently retains the previous embedded image.
 - No full Arduino compile or physical hardware test has been completed.
+
+
+## Dashboard V9
+
+- [V9 dashboard firmware](firmware/SESAME_FARIS_V9_Dashboard.ino)
+- Reworked Face Studio canvas input with pointer, mouse and explicit touch handlers.
+- Removed pointer-capture dependency, added visible 3×3 brush dabs, and fixed canvas redraw sizing.
+- The embedded robot joint-map image is still the previous asset in this version; the newly supplied clean image has not been embedded yet.
+- No full Arduino compile or hardware test has been completed.

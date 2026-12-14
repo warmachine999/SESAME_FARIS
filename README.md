@@ -143,3 +143,12 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Face Studio drawing input restored to the simpler V4 pointer-capture implementation, the last version the user confirmed worked.
 - Responsive navigation switches to compact layout at 1024px.
 - Simulation only; no physical servo outputs. Compile and device testing remain required.
+
+
+## Dashboard V11
+
+- [V11 dashboard firmware](firmware/SESAME_FARIS_V11_Dashboard.ino)
+- Robot Studio loads the official high-resolution `sesame-topdown.png` and `sesame-angle-guide.png` assets from the original Sesame Studio repository. If the browser cannot reach those assets, it falls back to the ESP32's embedded reference image.
+- Face Studio drawing uses continuous pointer strokes, window-level release handling, coordinate scaling, pointer-capture fallback, and explicit Draw/Erase controls.
+- Drawing remains a 128×64 monochrome canvas; visual enlargement does not change the stored OLED pixel resolution.
+- Simulation only; physical servo outputs remain disabled. Compile and browser testing are still required.

@@ -132,3 +132,14 @@ Preloaded movement sequences are adapted from the public Sesame Studio built-in 
 - Removed pointer-capture dependency, added visible 3×3 brush dabs, and fixed canvas redraw sizing.
 - The embedded robot joint-map image is still the previous asset in this version; the newly supplied clean image has not been embedded yet.
 - No full Arduino compile or hardware test has been completed.
+
+
+## Dashboard V10
+
+- [V10 dashboard firmware](firmware/SESAME_FARIS_V10_Dashboard.ino)
+- Replaced the old screenshot image (including the Windows blue title bar) with the clean front/back Sesame joint map supplied by the user.
+- Diagram keeps the map's 891:779 aspect ratio and scales as a complete image on smaller screens.
+- Servo selection hotspots repositioned to the clean map's joint locations.
+- Face Studio drawing input restored to the simpler V4 pointer-capture implementation, the last version the user confirmed worked.
+- Responsive navigation switches to compact layout at 1024px.
+- Simulation only; no physical servo outputs. Compile and device testing remain required.

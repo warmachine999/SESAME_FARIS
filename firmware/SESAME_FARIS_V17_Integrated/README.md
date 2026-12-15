@@ -11,7 +11,7 @@ This integration is separate from the dashboard-only V5–V16 test sketches.
 - OLED expression selector connected to the original face engine.
 - Wi-Fi scan/connect adapted to the original firmware's async endpoints.
 
-The Face Studio free-draw canvas and Movement Studio custom-frame editor remain browser-side authoring/preview tools. They do not upload custom OLED frames or execute custom frame timelines on physical servos in this version.
+Movement Studio custom timelines can be saved to ESP32 flash (NVS), but custom-frame playback on physical servos is not enabled yet. Face Studio free-draw remains a browser-side editor; only the built-in OLED expressions are sent to the physical OLED.
 
 ## Arduino IDE
 

@@ -100,7 +100,7 @@ input,select{background:#10160f;border:1px solid var(--line);border-radius:9px;p
 <script>
 const joints=['R1','R2','L1','L2','R4','R3','L3','L4'];
 const channels=['S0','S1','S2','S3','S4','S5','S6','S7'];
-let selected=0,angles=[54,90,23,34,33,12,120,45],frames=[],movementFace='rest',movementColor='#a8c7ad',pins=[13,14,16,17,18,19,25,26],expansions=JSON.parse(localStorage.getItem('sesame-expansions')||'[]'),calibration=Array.from({length:8},()=>({zero:null,mid:null,full:null})),faceFrames=[],faceTool='white',faceShape='free';
+let selected=0,angles=[54,90,23,34,33,12,120,45],frames=[],movementFace='rest',movementColor='#a8c7ad',pins=[13,14,19,16,26,25,17,18],expansions=JSON.parse(localStorage.getItem('sesame-expansions')||'[]'),calibration=Array.from({length:8},()=>({zero:null,mid:null,full:null})),faceFrames=[],faceTool='white',faceShape='free';
 const localMapFallback=()=>fetch('/robot-image',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(b=>{document.getElementById('robotImage').src='data:image/webp;base64,'+b;document.getElementById('angleGuideImage').hidden=true;document.querySelector('.diagram-guide-label').hidden=true}).catch(()=>{document.getElementById('imageError').hidden=false});
 const officialTop='https://raw.githubusercontent.com/dorianborian/sesame-studio/main/sesame-topdown.png';
 const officialGuide='https://raw.githubusercontent.com/dorianborian/sesame-studio/main/sesame-angle-guide.png';

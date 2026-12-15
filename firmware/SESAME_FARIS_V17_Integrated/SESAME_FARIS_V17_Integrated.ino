@@ -1,5 +1,6 @@
 #include <WiFi.h>
 #include <WebServer.h>
+#include <Preferences.h>
 #include <DNSServer.h>
 #include <ESPmDNS.h>
 #include <Wire.h>
@@ -38,6 +39,7 @@ const byte DNS_PORT = 53;
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 WebServer server(80);
+Preferences dashboardPrefs;
 
 // Global state for animations
 String currentCommand = "";
@@ -632,14 +634,31 @@ void handleNotFound() {
 // ===== SESAME_FARIS dashboard bridge =====
 void handleRobotImage() { server.send_P(200, "text/plain", IMAGE_B64); }
 void handleDashboardHeartbeat() { server.send(200, "text/plain", "ok"); }
+void handleGetDashboardAnimation() {
+  String body = dashboardPrefs.getString("animation", "");
+  if (body.length() == 0) {
+    server.send(404, "text/plain", "No custom animation has been saved yet.");
+    return;
+  }
+  server.send(200, "application/json", body);
+}
 void handleDashboardAnimation() {
-  String body=server.arg("plain");
-  if(body.length()==0||body.length()>12000){server.send(413,"text/plain","Animation data too large or empty.");return;}
-  server.send(200,"text/plain","Received. Use the original Sesame presets for physical motion.");
+  String body = server.arg("plain");
+  if (body.length() == 0 || body.length() > 3500) {
+    server.send(413, "text/plain", "Animation too large or empty (maximum 3500 characters).");
+    return;
+  }
+  size_t written = dashboardPrefs.putString("animation", body);
+  if (written == 0) {
+    server.send(500, "text/plain", "Could not store animation in ESP32 flash.");
+    return;
+  }
+  server.send(200, "text/plain", "Custom animation saved to ESP32 flash. Physical playback is not enabled for custom timelines yet.");
 }
 
 void setup() {
   Serial.begin(115200);
+  dashboardPrefs.begin("sesame-ui", false);
   randomSeed(micros());
   
   // I2C Init for ESP32
@@ -714,6 +733,7 @@ void setup() {
   server.on("/api/wifi/status", handleWifiStatus);
   server.on("/robot-image", HTTP_GET, handleRobotImage);
   server.on("/api/heartbeat", HTTP_GET, handleDashboardHeartbeat);
+  server.on("/api/animation", HTTP_GET, handleGetDashboardAnimation);
   server.on("/api/animation", HTTP_POST, handleDashboardAnimation);
   
   // Catch-all route for captive portal
